@@ -23,13 +23,13 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Installing what the app and tests need...'
-                sh 'pip install -r requirements.txt'
+                sh 'python3 -m venv .venv && .venv/bin/pip install -r requirements.txt'
             }
         }
         stage('Test') {
             steps {
                 echo 'Running tests. If a test fails, the pipeline stops here and nothing is deployed.'
-                sh 'PYTHONPATH=. python -m pytest -q'
+                sh 'PYTHONPATH=. .venv/bin/python -m pytest -q'
             }
         }
         stage('Package') {
